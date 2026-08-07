@@ -66,6 +66,8 @@ class Show(object):
             return "Missing arguments."
 
         data = defaultdict(list)
+        if type(namespaces) == str:
+            namespaces = [namespaces]
         for namespace in namespaces:
             for deploy in self._list_deployments(namespace):
                 name = deploy['name']
