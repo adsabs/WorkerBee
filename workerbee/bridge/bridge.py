@@ -101,7 +101,7 @@ class Bridge(BridgeBase):
             from_bot_name = str(websocket.id)
         to_bot_name, command = self.decompose(payload)
         if len(to_bot_name) > 0 and len(command) > 0:
-            _, bot = self.registered_bots.get(self.registered_bot_names.get(to_bot_name), self.registered_bots.get(to_bot_name, ('', None))) # to_bot_name may be a name or directly an ID, try both
+            _, bot = self.registered_bots.get(self.registered_bot_names.get(to_bot_name), self.registered_bots.get(to_bot_name, ('', 'k8s'))) # to_bot_name may be a name or directly an ID, try both
             if bot is not None:
                 try:
                     await bot.send(f"proxy {from_bot_name} {command}")
